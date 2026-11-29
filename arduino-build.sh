@@ -33,20 +33,7 @@ FLAGS+=""
 if [ "$COMMAND" = "--build" ];
 then
 	echo "Building $PROJECT"
-	arduino-cli compile --fqbn  $BOARD --verbose --build-property build.extra_flags="$INCLUDE $FLAGS" $PROJECT &
-	pid=$! # Process Id of the previous running command
-	while kill -0 $pid 2>/dev/null
-	do
-		echo "Still building..."
-		sleep 2
-	done
-	wait $pid
-	ret=$?
-	if [ $ret -eq 0 ]; then
-		echo "Building $PROJECT done"
-	else
-		exit "Building $PROJECT failed"
-	fi
+	exec arduino-cli compile --fqbn "$BOARD" --build-property "build.extra_flags=$INCLUDE $FLAGS" .
 elif [ "$COMMAND" = "--flash" ];
 then
 	arduino-cli upload  --fqbn $BOARD -p $PORT
