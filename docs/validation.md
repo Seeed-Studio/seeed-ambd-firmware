@@ -1,7 +1,8 @@
 # TLS validation record
 
 Recorded on 2026-10-20 (Asia/Shanghai) for wireless firmware
-`2.1.3-coloz-tls12.1`. This record distinguishes native tests, PC network
+`2.2.0` (identified as `2.1.3-coloz-tls12.1` at the time; only the version
+string changed before release). This record distinguishes native tests, PC network
 checks and observations from a physical Wio Terminal. It does not certify
 every application or establish long-term heap stability.
 

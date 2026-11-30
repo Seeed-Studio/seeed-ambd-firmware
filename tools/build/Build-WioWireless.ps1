@@ -102,7 +102,7 @@ foreach ($name in $imageNames) {
     if ($name -eq 'km0_km4_image2.bin' -and $size -gt (2MB-0x6000)) { throw 'Application image exceeds the 2 MiB flash layout.' }
     if ($name -eq 'km0_km4_image2.bin') {
         $imageText = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($destination))
-        foreach ($requiredText in @('2.1.3-coloz-tls12.1','TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256')) {
+        foreach ($requiredText in @('2.2.0','TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256')) {
             if (!$imageText.Contains($requiredText)) { throw "Generated image does not contain $requiredText; refusing a stale postbuild artifact." }
         }
     }
@@ -112,7 +112,7 @@ $commit = (& git -c "safe.directory=$($repository.Replace('\','/'))" -C $reposit
 $dirty = @(& git -c "safe.directory=$($repository.Replace('\','/'))" -C $repository status --porcelain).Count -gt 0
 $tlsManifest = Get-Content -Raw -LiteralPath (Join-Path $TlsDirectory 'manifest.json') | ConvertFrom-Json
 $manifest = [ordered]@{
-    hardware='Wio Terminal / RTL8720DN'; firmwareVersion='2.1.3-coloz-tls12.1';
+    hardware='Wio Terminal / RTL8720DN'; firmwareVersion='2.2.0';
     sourceCommit=$commit; sourceDirty=$dirty; builtAtUtc=[DateTime]::UtcNow.ToString('o');
     sdk='Realtek AmebaD 3.0.5 with pinned Seeed Core'; sdkCommit=$coreIdentity.commit;
     compiler=((& $gcc --version | Select-Object -First 1).Trim());

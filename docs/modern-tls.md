@@ -1,6 +1,6 @@
 # Wio Terminal modern TLS firmware
 
-The `2.1.3-coloz-tls12.1` build adds a private **Mbed TLS 3.6.7** client
+The `2.2.0` build adds a private **Mbed TLS 3.6.7** client
 for the existing `rpcWiFi` HTTPS interface. It enables TLS 1.2 with
 ECDHE-RSA/ECDHE-ECDSA and AES-GCM, SNI, CA chain, hostname and certificate-date
 verification. TLS 1.3 is not enabled in this configuration.
@@ -22,7 +22,7 @@ cryptographic entropy source. Before the first HTTPS connection:
 
 1. Connect Wi-Fi and obtain a current UTC epoch (for example, from a checked
    NTP reply). Ordinary NTP does not authenticate the time server.
-2. Read `rpc_system_version()` and require `2.1.3-coloz-tls12.1`.
+2. Read `rpc_system_version()` and require `2.2.0`.
 3. Generate 64 fresh hardware-TRNG bytes on the SAMD51.
 4. Call `wio_tls_bootstrap::provision(version, seed, epoch)` and clear the seed.
 5. Supply the appropriate CA to `WiFiClientSecure` and connect normally.

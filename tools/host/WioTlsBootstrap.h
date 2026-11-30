@@ -21,7 +21,7 @@ enum : int32_t {
 // This method exists only in the custom firmware; do not probe an old peer with it.
 inline bool supportsVersion(const char *firmwareVersion)
 {
-    return firmwareVersion != NULL && strcmp(firmwareVersion, "2.1.3-coloz-tls12.1") == 0;
+    return firmwareVersion != NULL && strcmp(firmwareVersion, "2.2.0") == 0;
 }
 
 // Read rpc_system_version() first. Entropy must be 64 fresh SAMD51 TRNG bytes;

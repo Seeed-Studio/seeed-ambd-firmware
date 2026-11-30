@@ -78,7 +78,7 @@ public:
 
 char * rpc_system_version(void)
 {
-    static const char version[] = "2.1.3-coloz-tls12.1";
+    static const char version[] = "2.2.0";
     char *result = static_cast<char *>(erpc_malloc(sizeof(version)));
     if (result != NULL)
     {
