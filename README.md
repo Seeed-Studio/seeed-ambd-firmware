@@ -1,43 +1,19 @@
-# Seeed RTL872X RPC firmware  [![Build Status](https://travis-ci.com/Seeed-Studio/seeed-ambd-firmware.svg?branch=master)](https://travis-ci.com/Seeed-Studio/seeed-ambd-firmware)
+# Seeed RTL872X RPC firmware  [![Build firmware](https://github.com/Seeed-Studio/seeed-ambd-firmware/actions/workflows/firmware.yml/badge.svg?branch=master)](https://github.com/Seeed-Studio/seeed-ambd-firmware/actions/workflows/firmware.yml)
 
 ## Introduction
 
 This RTL87XX [RPC](https://github.com/EmbeddedRPC/eRPC) firmware export a RPC server interface through hardware SPI/UART port to MCU.  
 
 ## How to compile 
-### Tools 
-The arduino-cli tool is used to build and upload the RTL8720DN firmware to the Seeed Wio terminal board. Use following link for download and installation procedure:
-* [Arduino CLI](https://arduino.github.io/arduino-cli/installation/).
+GitHub Actions compiles the checked-out firmware on pushes and pull requests. To run it manually, select **Actions > Build firmware > Run workflow**. The build checks all three RTL8720DN images and prints their SHA-256 hashes; it does not flash hardware or publish binaries.
 
-Sample script is below:
+To build locally on x86-64 Linux, install Git and [Arduino CLI](https://arduino.github.io/arduino-cli/installation/) 1.6.0. From a checkout named `seeed-ambd-firmware` with no spaces in its path, run the same command as CI:
+
 ```sh
-wget https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh
-chmod a+x install.sh
-sudo BINDIR=/usr/local/bin ./install.sh
-sudo rm -rf ~/.arduino15
-arduino-cli config init
+bash ci/build-firmware.sh
 ```
 
-### ArduinoCore
-Before compiling the firmware, you need to install the Arduino core of rtl872x [ArduinoCore-ambd](https://github.com/Seeed-Studio/ArduinoCore-ambd/)
-- board index
-```
-https://files.seeedstudio.com/arduino/package_realtek.com_amebad_index.json
-```
-
-Sample script is below:
-```sh
-arduino-cli config add board_manager.additional_urls https://files.seeedstudio.com/arduino/package_realtek.com_amebad_index.json
-arduino-cli core update-index
-arduino-cli core install realtek:AmebaD
-rm -rf ~/.arduino15/packages/realtek/hardware/AmebaD/3.0.5
-git clone https://github.com/Seeed-Studio/ArduinoCore-ambd ~/.arduino15/packages/realtek/hardware/AmebaD/3.0.5
-```
-
-### build
-```sh
-./arduino-build.sh --build
-```
+The script installs the pinned toolchain and Seeed board core in a fresh temporary directory, without replacing your Arduino installation. The log prints the image directory. After copying the images you need, you can remove the printed build environment.
 
 ### flash
 
