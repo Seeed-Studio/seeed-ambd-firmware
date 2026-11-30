@@ -33,7 +33,13 @@ FLAGS+=""
 if [ "$COMMAND" = "--build" ];
 then
 	echo "Building $PROJECT"
-	exec arduino-cli compile --fqbn "$BOARD" --build-property "build.extra_flags=$INCLUDE $FLAGS" .
+	# ci/build-firmware.sh passes the private TLS archive through these variables.
+	extra=()
+	if [ -n "${ARDUINO_EXTRA_ARCHIVES:-}" ]; then
+		extra+=(--build-property "compiler.ameba.ar.list=$ARDUINO_EXTRA_ARCHIVES")
+	fi
+	exec arduino-cli compile --fqbn "$BOARD" \
+		--build-property "build.extra_flags=$INCLUDE $FLAGS${ARDUINO_EXTRA_FLAGS:-}" "${extra[@]}" .
 elif [ "$COMMAND" = "--flash" ];
 then
 	arduino-cli upload  --fqbn $BOARD -p $PORT

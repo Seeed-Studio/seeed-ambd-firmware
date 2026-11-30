@@ -1,6 +1,11 @@
 name: Build firmware
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,3 +25,41 @@ jobs:
       - name: Compile Wio Terminal RTL8720DN firmware and check images
         working-directory: seeed-ambd-firmware
         run: bash ci/build-firmware.sh
+      - name: Package images
+        working-directory: seeed-ambd-firmware
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then suffix="$GITHUB_REF_NAME"; else suffix="${GITHUB_SHA::7}"; fi
+          name="$(date -u +%Y%m%d)-seeed-ambd-firmware-rpc-$suffix"
+          (cd dist && zip -q "../$name.zip" km0_boot_all.bin km4_boot_all.bin km0_km4_image2.bin SHA256SUMS)
+          echo "Package: $name.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-images
+          path: |
+            seeed-ambd-firmware/dist/
+            seeed-ambd-firmware/*.zip
+          if-no-files-found: error
+
+  # A pushed v* tag publishes the package as a pre-release. Verify it on a device, then
+  # clear the pre-release flag on the release page (or: gh release edit <tag> --prerelease=false).
+  release:
+    needs: compile
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware-images
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          zip=$(ls *.zip)
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$zip" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" "$zip" --prerelease --title "$TAG" --generate-notes --repo "$GITHUB_REPOSITORY"
+          fi
