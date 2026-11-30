@@ -17,8 +17,8 @@ public include; `src/wifi/wifi_ssl_client.h` keeps TLS contexts opaque.
 
 ## Build
 
-Use Node.js 20 or newer, `tar`, `curl.exe`, and the official Realtek AmebaD
-toolchain. On Windows, from the repository root:
+Use Node.js 20 or newer, `tar`, `curl` (`curl.exe` on Windows), and the official Realtek AmebaD
+toolchain. On Linux, `ci/build-firmware.sh` runs this step with the CI toolchain. On Windows, from the repository root:
 
 ```powershell
 node tools/tls/build.mjs `

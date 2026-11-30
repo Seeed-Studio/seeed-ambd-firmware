@@ -37,7 +37,7 @@ let upstream = sourceOverride && path.resolve(sourceOverride);
 let sourceFiles;
 if (!upstream) {
   const archive = archiveOverride ? path.resolve(archiveOverride) : path.join(out, `mbedtls-${version}.tar.bz2`);
-  if (!fs.existsSync(archive)) run('curl.exe', ['--fail', '--location', '--retry', '3', '--output', archive, url], { stdio: 'inherit' });
+  if (!fs.existsSync(archive)) run(process.platform === 'win32' ? 'curl.exe' : 'curl', ['--fail', '--location', '--retry', '3', '--output', archive, url], { stdio: 'inherit' });
   const actual = crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex');
   if (actual !== sha256) throw new Error(`Mbed TLS source SHA256 mismatch: ${actual}`);
   upstream = path.join(out, `mbedtls-${version}`);
